@@ -134,7 +134,7 @@
   "alioth": {
     "battery": "4520mAh - 33W",
     "color": "Black, White, Aurora",
-    "device_name": "REDMI K40 / XIAOMI Mi 11X / POCO F3",
+    "device_name": "REDMI K40 / XIAOMI 11X / POCO F3",
     "display": "Super AMOLED, 6.67in, 120Hz, 1080x2400",
     "front": "20MP",
     "ram": "6GB / 8GB / 12GB",
@@ -211,7 +211,7 @@
   "babylon": {
     "battery": "4800mAh - 67W",
     "color": "Black, Gold",
-    "device_name": "XIAOMI MIX Fold 3",
+    "device_name": "XIAOMIX Fold 3",
     "display": "Foldable LTPO OLED+, 8.03in, 120Hz, 1916x2160",
     "front": "20MP",
     "ram": "12GB / 16GB",
@@ -233,7 +233,7 @@
   "bixi": {
     "battery": "5165mAh - 67W",
     "color": "hite, Purple, Green, Checkered Gold",
-    "device_name": "XIAOMI MIX Flip 2",
+    "device_name": "XIAOMIX Flip 2",
     "display": "Foldable LTPO AMOLED, 6.86in, 120Hz, 1392x2912",
     "front": "32MP",
     "ram": "12GB / 16GB",
@@ -266,7 +266,7 @@
   "cas": {
     "battery": "4500mAh - 120W",
     "color": "Obsidian Black, Mercury Silver, Transparent Edition",
-    "device_name": "XIAOMI Mi 10 Ultra",
+    "device_name": "XIAOMI 10 Ultra",
     "display": "OLED, 6.67in, 120Hz, 1080x2340",
     "front": "20MP",
     "ram": "8GB / 12GB / 16GB",
@@ -277,7 +277,7 @@
   "cetus": {
     "battery": "5020mAh - 67W",
     "color": "Black, Ceramic",
-    "device_name": "XIAOMI Mi MIX FOLD",
+    "device_name": "XIAOMI MIX FOLD",
     "display": "Foldable AMOLED, 8.01in, 1860x2480",
     "front": "20MP",
     "ram": "12GB / 16GB",
@@ -321,7 +321,7 @@
   "cmi": {
     "battery": "4500mAh - 50W",
     "color": "Alpine White, Solstice Grey",
-    "device_name": "XIAOMI Mi 10 Pro",
+    "device_name": "XIAOMI 10 Pro",
     "display": "Super AMOLED, 6.67in, 90Hz, 1080x2340",
     "front": "20MP",
     "ram": "8GB / 12GB",
@@ -343,7 +343,7 @@
   "courbet": {
     "battery": "4250mAh - 33W",
     "color": "Boba Black (Vinyl Black), Peach Pink (Tuscany Coral), Bubblegum Blue (Jazz Blue)",
-    "device_name": "XIAOMI Mi 11 Lite",
+    "device_name": "XIAOMI 11 Lite",
     "display": "AMOLED, 6.55in, 90Hz, 1080x2400",
     "front": "16MP",
     "ram": "4GB / 6GB / 8GB",
@@ -662,7 +662,7 @@
   "goku": {
     "battery": "5100mAh - 67W",
     "color": "Black, White, Blue",
-    "device_name": "XIAOMI MIX Fold 4",
+    "device_name": "XIAOMIX Fold 4",
     "display": "Foldable LTPO AMOLED, 7.98in, 120Hz, 1916x2160",
     "front": "16MP + 16MP",
     "ram": "12GB / 16GB",
@@ -717,7 +717,7 @@
   "haydn": {
     "battery": "4520mAh - 33W",
     "color": "Black, White, Aurora",
-    "device_name": "REDMI K40 Pro / Pro Plus / XIAOMI Mi 11i / XIAOMI Mi 11X Pro",
+    "device_name": "REDMI K40 Pro / Pro Plus / XIAOMI 11i / XIAOMI 11X Pro",
     "display": "Super AMOLED, 6.67in, 120Hz, 1080x2400",
     "front": "20MP",
     "ram": "6GB / 8GB / 12GB",
@@ -871,7 +871,7 @@
   "lisa": {
     "battery": "4250mAh - 33W",
     "color": "Truffle Black (Vinyl Black), Bubblegum Blue (Jazz Blue), Peach Pink (Tuscany Coral), Snowflake White (Diamond Dazzle)",
-    "device_name": "XIAOMI Mi 11 LE / XIAOMI 11 Lite 5G NE",
+    "device_name": "XIAOMI 11 LE / XIAOMI 11 Lite 5G NE",
     "display": "AMOLED, 6.55in, 90Hz, 1080x2400",
     "front": "20MP",
     "ram": "6GB / 8GB",
@@ -1102,7 +1102,7 @@
   "odin": {
     "battery": "4500mAh - 120W",
     "color": "Ceramic Black, Ceramic White, Shadow Gray",
-    "device_name": "MIX 4",
+    "device_name": "XIAOMI MIX 4",
     "display": "AMOLED, 6.67in, 120Hz, 1080x2400",
     "front": "20MP",
     "ram": "8GB / 12GB",
@@ -1300,7 +1300,7 @@
   "renoir": {
     "battery": "4250mAh - 33W",
     "color": "Truffle Black, Mint Green, Citrus Yellow",
-    "device_name": "XIAOMI Mi 11 Lite 5G",
+    "device_name": "XIAOMI 11 Lite 5G",
     "display": "AMOLED, 6.55in, 90Hz, 1080x2400",
     "front": "20MP",
     "ram": "6GB / 8GB",
@@ -1377,7 +1377,7 @@
   "ruyi": {
     "battery": "4780mAh - 67W",
     "color": "Black, White, Purple",
-    "device_name": "XIAOMI MIX Flip",
+    "device_name": "XIAOMIX Flip",
     "display": "Foldable LTPO AMOLED, 6.86in, 120Hz, 1392x2912",
     "front": "32MP",
     "ram": "12GB / 16GB",
@@ -1542,7 +1542,7 @@
   "star": {
     "battery": "5000mAh - 67W",
     "color": "Black, Green, Purple",
-    "device_name": "XIAOMI Mi 11 Pro / Ultra",
+    "device_name": "XIAOMI 11 Pro / Ultra",
     "display": "AMOLED, 6.81in, 120Hz, 1440x3200",
     "front": "20MP",
     "ram": "8GB / 12GB",
@@ -1641,7 +1641,7 @@
   "thyme": {
     "battery": "4780mAh - 33W",
     "color": "Titanium Black, Ice Blue, Pearl White",
-    "device_name": "XIAOMI Mi 10S",
+    "device_name": "XIAOMI 10S",
     "display": "AMOLED, 6.67in, 90Hz, 1080x2340",
     "front": "20MP",
     "ram": "8GB / 12GB",
@@ -1696,7 +1696,7 @@
   "umi": {
     "battery": "4780mAh - 30W",
     "color": "Coral Green, Twilight Grey, Peach Gold",
-    "device_name": "XIAOMI Mi 10",
+    "device_name": "XIAOMI 10",
     "display": "Super AMOLED, 6.67in, 90Hz, 1080x2340",
     "front": "20MP",
     "ram": "8GB / 6GB / 12GB",
@@ -1729,7 +1729,7 @@
   "venus": {
     "battery": "4600mAh - 55W",
     "color": "Horizon Blue, Cloud White, Midnight Gray, Special Edition Blue, Gold, Violet",
-    "device_name": "XIAOMI Mi 11",
+    "device_name": "XIAOMI 11",
     "display": "AMOLED, 6.81in, 120Hz, 1440x3200",
     "front": "20MP",
     "ram": "6GB / 8GB / 12GB",
@@ -1971,7 +1971,7 @@
   "zizhan": {
     "battery": "4500mAh - 67W",
     "color": "Black, Gold",
-    "device_name": "XIAOMI MIX Fold 2",
+    "device_name": "XIAOMIX Fold 2",
     "display": "Foldable LTPO2 OLED, 8.02in, 120Hz, 1914x2160",
     "front": "20MP",
     "ram": "12GB",
