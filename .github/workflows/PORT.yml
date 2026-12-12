@@ -80,7 +80,7 @@ jobs:
           sudo bash "$RYU_HOME/build.sh" "$GITHUB_ENV" "$RYU_NAME"
       - name: Upload ROM to Clouds
         run: |
-          echo "${{ secrets.TOKEN_PICKLE2 }}" | base64 -d > token.pickle
+          echo "${{ secrets.TOKEN_PICKLE3 }}" | base64 -d > token.pickle
           echo "${{ secrets.UPLOADER }}" | base64 -d > upload.py
           chmod 0600 token.pickle upload.py
           python upload.py --folder-id "1HV_fVyyi7pWsgGBX4B83bTmaCT9X6oex" "$ROM_OUTPUT"
