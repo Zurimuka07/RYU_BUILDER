@@ -58,7 +58,7 @@ jobs:
             zip zipalign > /dev/null 2>&1
           sudo apt-get remove -y python3-requests || true
           sudo pip install --quiet --break-system-packages \
-            lz4 zstandard gdown \
+            lz4 zstandard \
             google-api-python-client \
             google-auth-httplib2 \
             google-auth-oauthlib > /dev/null 2>&1
@@ -101,7 +101,7 @@ jobs:
           mkdir -p "$DEST_DIR"
           download_gdrive() {
             echo "::group::Downloading from Google Drive"
-            gdown "$ROM_URL" -O "$DEST_FILE"
+            gdown --fuzzy -O "$DEST_FILE" "$ROM_URL"
             echo "::endgroup::"
           }
           download_sourceforge() {
@@ -165,33 +165,55 @@ jobs:
           cd "$RYU_HOME/tools"
           echo "${{ secrets.TOKEN_PICKLE2 }}" | base64 -d > token.pickle
           echo "${{ secrets.UPLOADER }}" | base64 -d > upload.py
-
-          # Nếu SF_SSH_KEY lưu dạng raw text:
-          printf "%s\n" "${{ secrets.SF_SSH_KEY }}" | tr -d '\r' > key
-          # (Nếu lưu dạng base64 giống các secret trên thì thay dòng trên bằng: echo "${{ secrets.SF_SSH_KEY }}" | base64 -d > key)
+          echo "${{ secrets.SF_SSH_KEY }}" > key
           chmod 0600 key token.pickle upload.py
-
-          # Kiểm tra nhanh xem file key có hợp lệ không (lỗi sẽ dừng ngay tại đây)
-          ssh-keygen -y -f key > /dev/null || { echo "::error::SF_SSH_KEY sai định dạng hoặc bị hỏng!"; exit 1; }
-
           sf_upload() {
             local src="$1" dest_path="$2"
             [ "${{ github.event.inputs.SFU }}" = "true" ] || return 0
-            for i in 1 2 3; do
-              rsync -a --partial --timeout=120 \
-                -e "ssh -i key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ServerAliveCountMax=5" \
-                "$src" \
-                "zuri1503@frs.sourceforge.net:/home/frs/project/projectzk/ProjectRYU/${dest_path}/" && {
-                  echo "Uploaded $(basename "$src") -> SF:$dest_path"
-                  echo "RYU_LINK=https://sourceforge.net/projects/projectzk/files/ProjectRYU/$dest_path" >> $GITHUB_ENV
-                  return 0
-                }
-              echo "::warning::Upload SF thất bại lần $i, thử lại sau 15 giây..."
-              sleep 15
-            done
-            echo "::error::rsync failed after 3 attempts: $src -> $dest_path"
-            exit 1
+            rsync -a --partial -q \
+              -e "ssh -i key -o StrictHostKeyChecking=no" \
+              "$src" \
+              "zuri1503@frs.sourceforge.net:/home/frs/project/projectzk/ProjectRYU/${dest_path}/" \
+              || { echo "::error::rsync failed: $src -> $dest_path"; exit 1; }
+            echo "Uploaded $(basename "$src") -> SF:$dest_path"
+            echo "RYU_LINK=https://sourceforge.net/projects/projectzk/files/ProjectRYU/$dest_path" >> $GITHUB_ENV
           }
+          gd_upload() {
+            local folder_id="$1"
+            [ "${{ github.event.inputs.SFU }}" = "true" ] || return 0
+           python upload.py --folder-id "$folder_id" "$ROM_OUTPUT" > /dev/null 2>&1 \
+              || { echo "::error::GDrive upload failed (folder: $folder_id)"; exit 1; }
+          }
+          pd_upload() {
+            curl -u ":${{ secrets.PIXELDRAIN_API }}" -X PUT -T "$ROM_OUTPUT" "https://pixeldrain.com/api/file/${RYU_NAME}.zip" > /dev/null 2>&1
+          }
+          case "$ROM_VER" in
+            V14)
+              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUUI14"
+              gd_upload "1tizKMOAFgdXasSpwbQkOrEqUV3tmPsqX"
+              ;;
+            OS1|OS1_A13)
+              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS1"
+              gd_upload "1Tavtb77QqtI2T2goZkGOBlJemCYC3fcO"
+              ;;
+            OS2|OS2_A14)
+              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS2"
+              gd_upload "19fNv0g0KmBnIwWzAZn0b3cuc2n5frQrv"
+              ;;
+            OS3|OS3_A15)
+              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS3"
+              gd_upload "125CzcpuFCY49kmJpp5ICfKKa9P8FhIel"
+              ;;
+            OS4)
+              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS4"
+              gd_upload "1Hv9Y-BbBHQFr4S9r3e7B3ofs2lZ8KP-F"
+              ;;
+            *)
+              echo "::warning::Unknown ROM_VER=$ROM_VER, skipping upload"
+              ;;
+          esac
+          [ "${{ github.event.inputs.SFU }}" = "false" ] && pd_upload
+          rm -rf "$RYU_HOME/tools/key" "$RYU_HOME/tools/token.pickle" "$RYU_HOME/tools/upload.py"
       - name: Telegram Notification
         if: env.RYU_LINK != ''
         run: |
