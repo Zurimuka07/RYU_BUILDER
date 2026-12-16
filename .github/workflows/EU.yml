@@ -163,7 +163,7 @@ jobs:
       - name: Upload ROM to Clouds
         run: |
           cd "$RYU_HOME/tools"
-          echo "${{ secrets.TOKEN_PICKLE2 }}" | base64 -d > token.pickle
+          echo "${{ secrets.TOKEN_PICKLE3 }}" | base64 -d > token.pickle
           echo "${{ secrets.UPLOADER }}" | base64 -d > upload.py
           echo "${{ secrets.SF_SSH_KEY }}" > key
           chmod 0600 key token.pickle upload.py
@@ -189,23 +189,23 @@ jobs:
           }
           case "$ROM_VER" in
             V14)
-              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUUI14"
+              #sf_upload "$ROM_OUTPUT" "RYU-EU/RYUUI14"
               gd_upload "1tizKMOAFgdXasSpwbQkOrEqUV3tmPsqX"
               ;;
             OS1|OS1_A13)
-              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS1"
+              #sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS1"
               gd_upload "1Tavtb77QqtI2T2goZkGOBlJemCYC3fcO"
               ;;
             OS2|OS2_A14)
-              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS2"
+              #sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS2"
               gd_upload "19fNv0g0KmBnIwWzAZn0b3cuc2n5frQrv"
               ;;
             OS3|OS3_A15)
-              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS3"
+              #sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS3"
               gd_upload "125CzcpuFCY49kmJpp5ICfKKa9P8FhIel"
               ;;
             OS4)
-              sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS4"
+              #sf_upload "$ROM_OUTPUT" "RYU-EU/RYUOS4"
               gd_upload "1Hv9Y-BbBHQFr4S9r3e7B3ofs2lZ8KP-F"
               ;;
             *)
