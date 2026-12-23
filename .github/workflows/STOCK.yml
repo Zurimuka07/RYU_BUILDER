@@ -166,7 +166,7 @@ jobs:
                 ;;
             esac
           fi
-          #sf_upload "$ROM_OUTPUT" "$SF_PATH"
+          sf_upload "$ROM_OUTPUT" "$SF_PATH"
           gd_upload "$GD_FOLDER"
           [ "${{ github.event.inputs.SFU }}" = "false" ] && pd_upload
           rm -f key token.pickle upload.py
