@@ -2034,6 +2034,17 @@
     "rom": "512GB / 1TB / 2TB",
     "soc": "Snapdragon 8EliteExtremeGen6"
   },
+  "venice": {
+    "battery": "7250mAh - 100W",
+    "color": "Black, White, Purple",
+    "device_name": "XIAOMI 18",
+    "display": "LTPO AMOLED, 6.4in, 120Hz, 1120x2436",
+    "front": "50MP",
+    "ram": "12GB / 16GB",
+    "rear": "200MP + 200MP + 50MP",
+    "rom": "256GB / 512GB / 1TB",
+    "soc": "Snapdragon 8EliteGen6"
+  },
   "lhasa": {
     "battery": "6000mAh - 67W",
     "color": "Gray, Silver, Red, Rose Gold",
