@@ -170,8 +170,8 @@ jobs:
           sf_upload() {
             local src="$1" dest_path="$2"
             [ "${{ github.event.inputs.SFU }}" = "true" ] || return 0
-            rsync -a --partial -q \
-              -e "ssh -i key -o StrictHostKeyChecking=no" \
+            rsync -t --partial \
+              -e "ssh -i ./key -o IdentitiesOnly=yes -o PubkeyAuthentication=yes -o PreferredAuthentications=publickey -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
               "$src" \
               "zuri1503@frs.sourceforge.net:/home/frs/project/projectzk/ProjectRYU/${dest_path}/" \
               || { echo "::error::rsync failed: $src -> $dest_path"; exit 1; }
